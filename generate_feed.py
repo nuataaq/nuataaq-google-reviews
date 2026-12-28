@@ -35,7 +35,7 @@ PRODUCTS = {
     "carabiner-bottle-34-oz-dw": {
         "external_id": "7971114746105",
         "name": "Carabiner Bottle - 34 oz Vacuum Insulated Recycled Stainless Steel",
-        "url": "https://nuataaq.com/products/carabiner-bottle-34-oz-dw",
+        "url": "https://www.nuataaq.com/products/carabiner-bottle-34-oz-dw",
         "brand": "Nuataaq",
         "gtins": ["850073629024", "850073629000", "850073629031", "850073629017"],
         "mpns": ["2396944", "3057312", "8667949", "4325596"],
@@ -44,7 +44,7 @@ PRODUCTS = {
     "24-oz-carabiner-water-bottle": {
         "external_id": "10071071228153",
         "name": "Carabiner Bottle - 24 oz Vacuum Insulated Recycled Stainless Steel",
-        "url": "https://nuataaq.com/products/24-oz-carabiner-water-bottle",
+        "url": "https://www.nuataaq.com/products/24-oz-carabiner-water-bottle",
         "brand": "Nuataaq",
         "gtins": ["850073629055", "850073629062", "850073629079", "850073629086"],
         "mpns": ["8955265", "7945039", "7244618", "1435862"],
@@ -53,7 +53,7 @@ PRODUCTS = {
     "34-oz-titanium-carabiner-bottle": {
         "external_id": "10071075979513",
         "name": "Carabiner Bottle Titanium - 34 oz Ultralight Single Wall",
-        "url": "https://nuataaq.com/products/34-oz-titanium-carabiner-bottle",
+        "url": "https://www.nuataaq.com/products/34-oz-titanium-carabiner-bottle",
         "brand": "Nuataaq",
         "gtins": ["850073629093"],
         "mpns": ["3708962"],
