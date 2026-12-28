@@ -1,0 +1,5 @@
+.env
+*.csv
+public/
+__pycache__/
+*.pyc

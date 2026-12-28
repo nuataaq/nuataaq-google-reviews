@@ -1,0 +1,56 @@
+name: Update Google Product Reviews Feed
+
+on:
+  schedule:
+    # Runs weekly every Monday at 09:00 UTC (before GMC weekly Monday fetch)
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate and XSD-validate Google Product Reviews XML (v2.4)
+        env:
+          JUDGEME_API_TOKEN: ${{ secrets.JUDGEME_API_TOKEN }}
+          EXCLUDED_EMAILS: ${{ secrets.EXCLUDED_EMAILS }}
+          EXCLUDED_REVIEW_IDS: ${{ secrets.EXCLUDED_REVIEW_IDS }}
+          SHOPIFY_DOMAIN: nuataaq.myshopify.com
+        run: |
+          python generate_feed.py --api --out-dir public --min-reviews 50
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "public"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
